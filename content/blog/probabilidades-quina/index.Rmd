@@ -166,7 +166,7 @@ as.data.frame(list(
   mutate(probabilidade = paste0("1 em ",
                                 fstatix::arred(choose(80,5)/combinacoes,
                                                digitos = 0, bm = "."))) |>
-  mutate(combinacoes = fstatix::arred(combinacoes, dm = ".")) |> 
+  mutate(combinacoes = fstatix::arred(combinacoes, dm = ".", digitos = 0)) |> 
   rename("Quantidade de números na aposta" = "numeros",
          "Preço (R$) em 2026" = "preco",
          "Quantidade de combinações de 5 números" = "combinacoes",

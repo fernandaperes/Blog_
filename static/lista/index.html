@@ -3,6 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBDS4LT6P0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZBDS4LT6P0');
+  </script>
+  
+  
   <title>Lista da turma antecipada | Análise de Dados para Pesquisadores</title>
   <meta name="description" content="Deixe seu e-mail para receber as informações da turma antecipada do curso Análise de Dados para Pesquisadores.">
   <meta property="og:title" content="Turma antecipada | Análise de Dados para Pesquisadores">
@@ -149,6 +160,9 @@
       var $ = ml_jQuery || jQuery;
       $('.ml-subscribe-form-49498984 .row-success').show();
       $('.ml-subscribe-form-49498984 .row-form').hide();
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { form_name: 'lista_turma_antecipada' });
+      }
     }
   </script>
   <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>

@@ -3,8 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBDS4LT6P0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZBDS4LT6P0');
+  </script>
+  
+  
   <title>Aula liberada: regressão linear simples | Fernanda Fiel Peres</title>
-  <meta name="description" content="Assista de graça a uma das aulas mais elogiadas do curso Análise de Dados para Pesquisadores: os regressão linear simples.">
+  <meta name="description" content="Assista de graça a uma das aulas mais elogiadas do curso Análise de Dados para Pesquisadores: a regressão linear simples.">
   <!-- Página feita para os anúncios: fica fora do Google. Apague a linha abaixo se quiser que ela apareça nas buscas. -->
   <meta name="robots" content="noindex">
   <meta property="og:title" content="Aula liberada: regressão linear simples">
@@ -197,6 +209,9 @@
       var $ = ml_jQuery || jQuery;
       $('.ml-subscribe-form-39853649 .row-success').show();
       $('.ml-subscribe-form-39853649 .row-form').hide();
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { form_name: 'aula_regressao' });
+      }
     }
   </script>
   <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>

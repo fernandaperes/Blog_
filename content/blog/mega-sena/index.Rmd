@@ -125,7 +125,7 @@ $$
    
 Você pode estar pensando: "Uau! Então compensa jogar 20 números!".  
   
-Na prática, não é bem assim. Em janeiro de 2026, um jogo simples de **6 números** custa **R\$ 7,00**, enquanto um jogo com **20 números** custa **R\$ 232.560,00**.  
+Na prática, não é bem assim. Em janeiro de 2026, um jogo simples de **6 números** custa **R\$ 6,00**, enquanto um jogo com **20 números** custa **R\$ 232.560,00**.  
   
 Ou seja, embora a probabilidade aumente bastante, o custo da aposta também aumenta muito -- ainda que não exatamente na mesma proporção do número de combinações. Não sei você, mas eu não tenho mais de R\$ 230 mil sobrando, então sigo fazendo apostas mais modestas 😬
   
@@ -135,17 +135,17 @@ Ou seja, embora a probabilidade aumente bastante, o custo da aposta também aume
 A resposta curta é: **sim**.  
 Mas antes que você se anime, eu te adianto: a estratégia que eu vou contar **não compensa**.  
   
-Para **garantir** que você vai ganhar na Mega-Sena você precisa jogar **todas** as 50.063.860 combinações. Fazendo jogos de 6 números, que custam R\$ 7,00, precisaríamos desembolsar:  
+Para **garantir** que você vai ganhar na Mega-Sena você precisa jogar **todas** as 50.063.860 combinações. Fazendo jogos de 6 números, que custam R\$ 6,00, precisaríamos desembolsar:  
   
 <center>
-R\$ 7,00 x 50.063.860 = R\$ 350.447.020,00  
+R\$ 6,00 x 50.063.860 = R\$ 300.383.160,00
   
 </center>
   
-Ou seja, você tiver mais de 350 milhões disponíveis para apostar, você consegue jogar todas as combinações possíveis e **garantir** que vencerá a sena. Fazendo jogos de 20 números, esse valor pode até ficar um pouco menor -- mas ainda estamos falando de algo na casa dos **300 milhões de reais**.  
+Ou seja, você tiver mais de 300 milhões disponíveis para apostar, você consegue jogar todas as combinações possíveis e **garantir** que vencerá a sena. Fazendo jogos de 20 números, esse valor pode até ficar um pouco menor -- mas ainda estamos falando de algo na casa dos **250 milhões de reais**.  
   
 E por que isso **não compensa**, mesmo que você tenha esse dinheiro sobrando?  
-<font size = '2'>*Aliás, se você que está lendo esse post tiver 350 milhões sobrando aí, que tal me agradecer pelo post com 1 milhãozinho?*  
+<font size = '2'>*Aliás, se você que está lendo esse post tiver 300 milhões sobrando aí, que tal me agradecer pelo post com 1 milhãozinho?*  
 *Só pedir que eu passo a chave Pix!*</font>  
 
 A resposta é simples: porque, mesmo que você consiga **garantir** que vai ganhar, você não consegue garantir que vai ganhar **sozinho**. Ao dividir o prêmio com outros apostadores, o valor recebido provavelmente será **menor que o total investido**.  

@@ -127,6 +127,12 @@ Você pode estar pensando: "Uau! Então compensa jogar 20 números!".
   
 Na prática, não é bem assim. Em janeiro de 2026, um jogo simples de **6 números** custa **R\$ 6,00**, enquanto um jogo com **20 números** custa **R\$ 232.560,00**.  
   
+>Note que o valor da aposta de 20 números corresponde a R\$ 6,00 multiplicado pela quantidade de combinações contidas em 20 (38.760):  
+>
+><center>R\$ 6,00 ⨉ 38.760 = R\$ 232.560,00</center>  
+>  
+>
+  
 Ou seja, embora a probabilidade aumente bastante, o custo da aposta também aumenta muito -- ainda que não exatamente na mesma proporção do número de combinações. Não sei você, mas eu não tenho mais de R\$ 230 mil sobrando, então sigo fazendo apostas mais modestas 😬
   
   
@@ -142,7 +148,7 @@ R\$ 6,00 x 50.063.860 = R\$ 300.383.160,00
   
 </center>
   
-Ou seja, você tiver mais de 300 milhões disponíveis para apostar, você consegue jogar todas as combinações possíveis e **garantir** que vencerá a sena. Fazendo jogos de 20 números, esse valor pode até ficar um pouco menor -- mas ainda estamos falando de algo na casa dos **250 milhões de reais**.  
+Ou seja, você tiver mais de 300 milhões disponíveis para apostar, você consegue jogar todas as combinações possíveis e **garantir** que vencerá a sena. Fazendo jogos de 20 números, esse valor pode até ficar até maior. Como vimos, o preço é sempre R\$ 6,00 por combinação, não existe desconto. No entanto, é impossível montar jogos de 20 números sem repetir combinações, o que faz a conta subir: seria necessário fazer pelo menos 1.416 jogos, o que dá cerca de R$ 330 milhões.  
   
 E por que isso **não compensa**, mesmo que você tenha esse dinheiro sobrando?  
 <font size = '2'>*Aliás, se você que está lendo esse post tiver 300 milhões sobrando aí, que tal me agradecer pelo post com 1 milhãozinho?*  

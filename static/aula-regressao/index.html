@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBDS4LT6P0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZBDS4LT6P0');
+  </script>
+
+  <!-- Meta Pixel -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '677624565234893');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=677624565234893&ev=PageView&noscript=1"/></noscript>
+  <!-- Fim do Meta Pixel -->
+
   <title>Aula liberada: regressão linear simples | Fernanda Fiel Peres</title>
   <meta name="description" content="Assista de graça a uma das aulas mais elogiadas do curso Análise de Dados para Pesquisadores: a regressão linear simples.">
   <!-- Página feita para os anúncios: fica fora do Google. Apague a linha abaixo se quiser que ela apareça nas buscas. -->
@@ -100,22 +128,6 @@
     footer { display: block; text-align: center; font-size: 14px; color: var(--suave); margin-top: 40px; }
     footer a { color: var(--suave); }
   </style>
-  <!-- Meta Pixel -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '677624565234893');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=677624565234893&ev=PageView&noscript=1"/></noscript>
-  <!-- Fim do Meta Pixel -->
 </head>
 <body>
   <main class="pagina">
@@ -213,6 +225,9 @@
       var $ = ml_jQuery || jQuery;
       $('.ml-subscribe-form-39853649 .row-success').show();
       $('.ml-subscribe-form-39853649 .row-form').hide();
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { form_name: 'aula_regressao' });
+      }
       if (window.fbq) { fbq('track', 'Lead'); }
     }
   </script>

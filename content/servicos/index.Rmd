@@ -6,11 +6,12 @@ type: "static"
 
 ```{r, include = F}
 # ---------- CONTROLES (é só mudar aqui) ----------
-agenda_aberta <- T
-razao_fechamento <- "Dada a alta demanda, a agenda para consultorias e análises de dados está **temporariamente fechada**."
+agenda_aberta <- F
+# razao_fechamento <- "Dada a alta demanda, a agenda para consultorias e análises de dados está **temporariamente fechada**."
+razao_fechamento <- "Estarei em recesso a partir do dia 19/12. A agenda para contratação dos serviços de análise de dados ou consultoria ficará **fechada** durante esse período."
 # razao_fechamento <- "Estarei em recesso a partir do dia 20/12 e tirarei uma semana de férias em janeiro. A agenda para contratação dos serviços de análise dados ou consultoria ficará **fechada** durante esse período."
 # razao_fechamento <- "Estarei em recesso a partir do dia 20/12 e tirarei uma semana de férias em janeiro. Por esse motivo, a agenda para contratação dos serviços de análise dados ou consultoria está **fechada**."
-reabertura <- "dia 16/12/2026"
+reabertura <- "dia 04/01/2027"
 
 # Para onde vai o botão "Me avise quando reabrir":
 link_aviso <- "https://preview.mailerlite.io/forms/1073130/200519312899835849/share"

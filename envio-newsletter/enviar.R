@@ -45,21 +45,45 @@ baixar_form <- function(nome_form) {
 }
 
 # ---- Listas ----------------------------------------------------------------
+# Regra: vale a ação mais recente. Cancelou e se inscreveu de novo depois = ativo.
+# Datas são texto ISO em UTC (ex.: 2026-12-23T21:15:31Z), então comparar com > funciona.
+agora_iso <- function() format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+
+ler <- function(arquivo, colunas) {
+  if (file.exists(arquivo)) read_csv(arquivo, show_col_types = FALSE, col_types = cols(.default = "c"))
+  else as_tibble(setNames(rep(list(character()), length(colunas)), colunas))
+}
+
 atualizar_listas <- function() {
-  novos <- baixar_form("newsletter") |> select(email, nome, data, origem)
-  antigos <- if (file.exists(f_insc)) read_csv(f_insc, show_col_types = FALSE, col_types = cols(.default = "c")) else
-    tibble(email = character(), nome = character(), data = character(), origem = character(), boas_vindas_em = character())
-  insc <- bind_rows(antigos, anti_join(novos, antigos, by = "email")) |> distinct(email, .keep_all = TRUE)
-  write_csv(insc, f_insc)
-  canc <- baixar_form("cancelar") |> select(email, data, motivo, comentario) |> distinct(email, .keep_all = TRUE)
+  novos   <- baixar_form("newsletter") |> select(email, nome, data, origem)
+  antigos <- ler(f_insc, c("email", "nome", "data", "origem", "boas_vindas_em"))
+
+  # cancelamentos: um por e-mail (o mais recente)
+  canc <- baixar_form("cancelar") |> select(email, data, motivo, comentario) |>
+    arrange(desc(data)) |> distinct(email, .keep_all = TRUE)
   write_csv(canc, f_canc)
+
+  # inscrições: uma por e-mail (a mais recente); mantém o histórico das boas-vindas
+  insc <- bind_rows(select(antigos, email, nome, data, origem), novos) |>
+    arrange(desc(data)) |> group_by(email) |>
+    summarise(nome = first(nome[!is.na(nome)], default = NA_character_),
+              data = first(data), origem = first(origem), .groups = "drop") |>
+    left_join(select(antigos, email, boas_vindas_em), by = "email") |>
+    left_join(select(canc, email, data_canc = data), by = "email") |>
+    # quem cancelou e voltou depois recebe as boas-vindas de novo
+    mutate(boas_vindas_em = if_else(!is.na(data_canc) & data > data_canc &
+                                      !is.na(boas_vindas_em) & boas_vindas_em < data_canc,
+                                    NA_character_, boas_vindas_em)) |>
+    select(-data_canc)
+  write_csv(insc, f_insc)
   invisible(list(inscritos = nrow(insc), cancelados = nrow(canc)))
 }
 
 ativos <- function() {
-  insc <- read_csv(f_insc, show_col_types = FALSE, col_types = cols(.default = "c"))
-  canc <- if (file.exists(f_canc)) read_csv(f_canc, show_col_types = FALSE, col_types = cols(.default = "c")) else tibble(email = character())
-  insc |> filter(!email %in% canc$email) |>
+  insc <- ler(f_insc, c("email", "nome", "data", "origem", "boas_vindas_em"))
+  canc <- ler(f_canc, c("email", "data", "motivo", "comentario")) |> select(email, data_canc = data)
+  insc |> left_join(canc, by = "email") |>
+    filter(is.na(data_canc) | data > data_canc) |> select(-data_canc) |>
     mutate(nome = if_else(is.na(nome), NA_character_, str_to_sentence(sub(" .*$", "", trimws(nome)))))
 }
 
@@ -114,7 +138,7 @@ enviar_boas_vindas <- function(rmd = file.path(PASTA, "boas-vindas.Rmd"), assunt
     tryCatch({
       enviar_um(rmd, assunto, email, nome, "boas-vindas"); Sys.sleep(1)
       insc <- read_csv(f_insc, show_col_types = FALSE, col_types = cols(.default = "c"))
-      insc$boas_vindas_em[insc$email == email] <- format(now(tzone = "America/Sao_Paulo"))
+      insc$boas_vindas_em[insc$email == email] <- agora_iso()
       write_csv(insc, f_insc)
     }, error = function(err) message("Falhou: ", email, " — ", conditionMessage(err)))
   })

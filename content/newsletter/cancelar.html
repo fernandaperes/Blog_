@@ -1,0 +1,28 @@
+---
+title: "Cancelar inscrição"
+---
+<p>Sem problemas! Dá para sair a qualquer momento. Confirme o e-mail que deve parar de receber os textos.</p>
+<form name="cancelar" method="POST" action="/newsletter/cancelar-ok/" data-netlify="true" data-netlify-honeypot="campo-extra" class="nl-form nl-cancelar">
+  <input type="hidden" name="form-name" value="cancelar">
+  <p class="nl-isca"><label>Não preencha: <input name="campo-extra"></label></p>
+  <label for="nl-email-x">E-mail</label>
+  <input class="nl-campo" id="nl-email-x" type="email" name="email" required autocomplete="email">
+  <fieldset>
+    <legend>Quer me contar o motivo? (opcional)</legend>
+    <label><input type="radio" name="motivo" value="Me inscrevi sem querer ou sem lembrar"> Me inscrevi sem querer ou sem lembrar</label>
+    <label><input type="radio" name="motivo" value="Os textos são técnicos demais para mim"> Os textos são técnicos demais para mim</label>
+    <label><input type="radio" name="motivo" value="Os textos são básicos demais para mim"> Os textos são básicos demais para mim</label>
+    <label><input type="radio" name="motivo" value="Esperava outro tipo de conteúdo"> Esperava outro tipo de conteúdo</label>
+    <label><input type="radio" name="motivo" value="Prefiro acompanhar pelo blog ou pelas redes"> Prefiro acompanhar pelo blog ou pelas redes</label>
+    <label><input type="radio" name="motivo" value="Recebo e-mails demais, de várias fontes"> Recebo e-mails demais, de várias fontes</label>
+    <label><input type="radio" name="motivo" value="Não preciso mais de estatística"> Não preciso mais de estatística</label>
+    <label><input type="radio" name="motivo" value="Outro motivo"> Outro motivo</label>
+  </fieldset>
+  <button class="nl-botao" type="submit">Cancelar inscrição</button>
+  <a class="nl-voltar" href="/">Mudei de ideia, voltar ao blog</a>
+</form>
+<script>
+  // preenche o e-mail a partir do link do rodapé: /cancelar/?e=fulano@exemplo.com
+  var e = new URLSearchParams(location.search).get("e");
+  if (e) document.getElementById("nl-email-x").value = e;
+</script>

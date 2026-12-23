@@ -1303,3 +1303,40 @@ html body .svc-pagina .cta-post .cta-email a:not(.botao):hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+
+
+/* ===== NEWSLETTER (início) ===== */
+html body .nl-sr,html body .nl-isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+html body .nl-form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
+html body .nl-campo{flex:1 1 150px;min-width:0;min-height:42px;padding:0 18px;border-radius:999px;border:2px solid #b7ccd0;background:#fff;color:#18181b;font:inherit;font-size:15px}
+html body .nl-campo::placeholder{color:#6b7a7e}
+html body .nl-campo:focus{outline:3px solid #1f7882;outline-offset:2px;border-color:#1f7882}
+html body .nl-botao{flex:none;min-height:42px;padding:0 20px;border-radius:999px;border:2px solid #1f7882;background:#1f7882;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html body .nl-botao:hover{background:#111;border-color:#111}
+
+/* faixa compacta */
+html body .nl-compacta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;background:#e9f3f4;border:1.5px solid #cfe2e5;border-radius:28px;padding:18px 24px;margin:28px 0}
+html body .nl-compacta .nl-topo{flex:1 1 260px;display:flex;align-items:center;gap:14px}
+html body .nl-compacta .nl-topo p{margin:0;font-weight:400;font-size:15px;line-height:1.5;color:#18181b}
+html body .nl-compacta .nl-icone{flex:none;color:#1f7882}
+html body .nl-compacta .nl-form{flex:2 1 420px}
+
+/* páginas /newsletter/cancelar/ */
+html body .nl-cancelar{display:grid;max-width:480px}
+html body .nl-cancelar label{font-weight:700}
+html body .nl-cancelar .nl-campo{border-color:#e4e4e7}
+html body .nl-cancelar fieldset{border:0;padding:0;margin:8px 0;display:grid;gap:8px}
+html body .nl-cancelar legend{font-weight:700;padding:0;margin-bottom:6px}
+html body .nl-cancelar fieldset label{font-weight:400}
+html body .nl-cancelar textarea.nl-campo{border-radius:20px;padding:12px 20px;min-height:90px;resize:vertical}
+html body .nl-cancelar .nl-botao{background:#111;border-color:#111}
+html body .nl-cancelar .nl-voltar{color:#5f5f6a;font-weight:600;text-align:center;margin-top:4px}
+
+@media (max-width:520px){
+  html body .nl-campo{font-size:16px}
+  html body .nl-compacta{padding:18px}
+  html body .nl-compacta .nl-form{flex-direction:column}
+  html body .nl-botao{width:100%}
+}
+/* ===== NEWSLETTER (fim) ===== */

@@ -1,0 +1,58 @@
+---
+title: "ASSUNTO (o assunto real vai no envio; este título só identifica o arquivo)"
+output: blastula::blastula_email
+params:
+  nome: NA
+  link_cancelar: ""
+---
+
+```{r setup, include=FALSE}
+# Saudação: se a pessoa não informou o nome, 'nome' vem vazio (NA).
+tem_nome <- !is.na(params$nome) && nzchar(params$nome)
+```
+
+<div style="font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size: 16px; line-height:1.6; padding-left: 15px; padding-right: 15px;">
+
+<br />
+
+```{r logo, echo=FALSE, eval=FALSE, fig.align='center', out.width='200px'}
+# Para usar um logo: troque o caminho e mude eval=FALSE para eval=TRUE
+knitr::include_graphics('CAMINHO/DO/LOGO.png')
+```
+
+<br />
+
+`r if (tem_nome) paste0("Oi, ", params$nome, ",") else "Oi,"` ESCREVA AQUI.  
+
+<br>
+
+ESCREVA AQUI O TEXTO. Use **negrito**, listas e quebras de linha (dois espaços no fim da linha) como nos seus outros e-mails.  
+
+<div style="text-align:center; margin: 24px 0;">
+  <a href="LINK-DO-POST"
+     style="background-color:#2794A0; color:#ffffff; text-decoration:none; font-weight:bold; padding:6px 14px; border-radius:6px; display:inline-block;">
+    Ler o texto completo
+  </a>
+</div>
+
+<br>
+
+ESCREVA AQUI A DESPEDIDA.  
+Fernanda  
+
+</div>
+
+<br><br>
+
+<hr style="border:none; border-top:1px solid #e6e6e6; margin:40px 0 20px 0;">
+
+<div style="text-align:center; font-size:12px; color:#999999;">
+  Fernanda Peres |
+  <a href="https://fernandafperes.com.br"
+     style="color:#2794A0; text-decoration:none; font-weight:bold;">
+     fernandafperes.com.br
+  </a>
+  <br><br>
+  Você recebeu este e-mail porque se cadastrou para receber os textos do blog.
+  <a href="`r params$link_cancelar`" style="color:#999999;">Cancelar inscrição</a>
+</div>

@@ -1,0 +1,11 @@
+{{/* O formulário em si (nome, e-mail, botão). Usado pela faixa e pela página /newsletter/inscricao/. */}}
+<form name="newsletter" method="POST" action="/newsletter/obrigada/" data-netlify="true" data-netlify-honeypot="campo-extra" class="nl-form">
+  <input type="hidden" name="form-name" value="newsletter">
+  <input type="hidden" name="origem" value="{{ .Permalink }}">
+  <p class="nl-isca"><label>Não preencha: <input name="campo-extra"></label></p>
+  <label class="nl-sr" for="nl-nome-c">Seu primeiro nome</label>
+  <input class="nl-campo" id="nl-nome-c" type="text" name="nome" autocomplete="given-name" placeholder="Seu nome">
+  <label class="nl-sr" for="nl-email-c">Seu e-mail</label>
+  <input class="nl-campo" id="nl-email-c" type="email" name="email" required autocomplete="email" placeholder="Seu e-mail">
+  <button class="nl-botao" type="submit">Receber por e-mail</button>
+</form>

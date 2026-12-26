@@ -1,17 +1,13 @@
-{{/* Faixa de inscrição na newsletter: usada no fim dos posts, na home e em Links de acesso. */}}
+{{/* Faixa de inscrição. Some quando data/newsletter.toml tem ativa = false,
+     ou quando o post tem "hidenewsletter: true" no cabeçalho. */}}
+{{ $ativa := false }}
+{{ with site.Data.newsletter }}{{ $ativa = .ativa }}{{ end }}
+{{ if and $ativa (not .Params.hidenewsletter) }}
 <div class="nl-compacta">
   <div class="nl-topo">
     <svg class="nl-icone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>
     <p>Textos longos de estatística, direto no seu e-mail. Sem periodicidade fixa.</p>
   </div>
-  <form name="newsletter" method="POST" action="/newsletter/obrigada/" data-netlify="true" data-netlify-honeypot="campo-extra" class="nl-form">
-    <input type="hidden" name="form-name" value="newsletter">
-    <input type="hidden" name="origem" value="{{ .Permalink }}">
-    <p class="nl-isca"><label>Não preencha: <input name="campo-extra"></label></p>
-    <label class="nl-sr" for="nl-nome-c">Seu primeiro nome</label>
-    <input class="nl-campo" id="nl-nome-c" type="text" name="nome" autocomplete="given-name" placeholder="Seu nome">
-    <label class="nl-sr" for="nl-email-c">Seu e-mail</label>
-    <input class="nl-campo" id="nl-email-c" type="email" name="email" required autocomplete="email" placeholder="Seu e-mail">
-    <button class="nl-botao" type="submit">Receber por e-mail</button>
-  </form>
+  {{ partial "newsletter-form.html" . }}
 </div>
+{{ end }}

@@ -1,0 +1,3 @@
+# Newsletter: true mostra a faixa de inscrição no site; false esconde.
+# Depois de mudar, publique o site (commit + push).
+ativa = true

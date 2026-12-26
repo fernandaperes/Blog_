@@ -1347,6 +1347,11 @@ html body .nl-pagina-corpo p{margin:0 0 16px;text-align:left}
 html body .nl-pagina a.nl-botao{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;margin-top:8px}
 html body .nl-pagina a.nl-botao:hover{color:#fff}
 
+/* formulário dentro da página /newsletter/inscricao/ */
+html body .nl-pagina .nl-form{flex-direction:column;max-width:420px;margin-top:16px}
+html body .nl-pagina .nl-form .nl-campo{flex:none;width:100%;font-size:16px}
+html body .nl-pagina .nl-form .nl-botao{width:100%}
+
 @media (max-width:520px){
   html body .nl-campo{font-size:16px}
   html body .nl-compacta{padding:18px}

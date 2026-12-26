@@ -1,0 +1,18 @@
+{{/* Página só com o formulário (para link em stories etc.). Texto vem do arquivo da página. */}}
+{{ define "main" }}
+<main class="nl-pagina">
+  <h1>{{ .Title }}</h1>
+  <div class="nl-pagina-corpo">
+    {{ $ativa := false }}
+    {{ with site.Data.newsletter }}{{ $ativa = .ativa }}{{ end }}
+    {{ if $ativa }}
+      {{ .Content }}
+      {{ partial "newsletter-form.html" . }}
+    {{ else }}
+      {{/* Pausado: sem aviso, quem chegar aqui vai direto para a home. */}}
+      <script>location.replace("/");</script>
+      <noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+    {{ end }}
+  </div>
+</main>
+{{ end }}
